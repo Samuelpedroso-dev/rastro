@@ -40,7 +40,7 @@ const desenhar = primeiro => {
   const h = new Date().getHours(); $('#day').textContent = h < 5 || h > 17 ? 'Boa noite' : h < 12 ? 'Bom dia' : 'Boa tarde';
   $('#demo').hidden = !D.demo; $('#demo').textContent = D.sb ? 'Demonstração com dados fictícios. Entrar' : 'Demonstração com dados fictícios. Banco ainda não conectado'; $('#demo').dataset.go = 'aparelhos';
   if (hi >= 0 && !primeiro) txt(hi);
-  $('#faces').innerHTML = H.slice(0, 3).map(a => `<span class="av"><span class="mono" style="--c:${CAT[a.cat][1]}">${esc(a.nome[0])}</span></span>`).join('');
+  $('#faces').innerHTML = H.slice(0, 2).map(a => `<span class="av"><span class="mono" style="--c:${CAT[a.cat][1]}">${esc(a.nome[0])}</span></span>`).join('');
   /* agora em cada aparelho e maior bloco do dia */
   const maior = D.sessoes.filter(s => s.i >= D.dia()).sort((a, b) => b.f - b.i - a.f + a.i)[0];
   const lin = D.aparelhos.slice(0, 2).map(a => { const v = D.vivo(a), x = v ? achar(a.nome_atual) : { nome: a.nome, cat: 'outros' }; return `<button class="row" ${v ? `data-g="${esc(x.nome)}"` : 'data-go="aparelhos"'}>${pic(x)}${th(x)}<span class="tx">${v ? esc(x.nome) : esc(a.nome)}<em>${v ? esc(a.nome) + ', ' + ha(a.desde) : a.visto ? 'Visto ' + ha(a.visto) : 'Aguardando o primeiro envio'}</em></span><b class="go">${ic(a.tipo)}</b></button>`; });
