@@ -6,7 +6,7 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fil
 const hm = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + m % 60 + 'min' : '') : m + 'min'; };
 const ha = t => { const m = Math.floor((Date.now() - t) / 6e4); return m < 1 ? 'agora' : 'há ' + hm(m * 60); };
 /* capas de jogos livres, até a pessoa escolher a dela */
-const ART = { ia: ['es', 'lich'], jogos: ['trow', 'red', 'ad'], redes: ['stk', 'vel2'], trabalho: ['plain', 'col'], outros: ['httt'] }, FIX = [[/minecraft/i, 'vel2'], [/genshin/i, 'httt2'], [/roblox/i, 'vel'], [/^claude$/i, 'es']];
+const ART = { ia: ['es', 'lich'], jogos: ['trow', 'vel'], redes: ['stk', 'red'], trabalho: ['plain', 'ad'], outros: ['httt'] }, FIX = [[/minecraft/i, 'vel2'], [/genshin/i, 'httt2'], [/roblox/i, 'vel'], [/^claude$/i, 'es']];
 const hs = t => [...t].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), capa = a => a.capa?.startsWith('data:image/') ? a.capa : `img/${FIX.find(f => f[0].test(a.nome))?.[1] || ART[a.cat][hs(a.nome) % ART[a.cat].length]}.webp`;
 const pic = a => `<span class="pc" style="background-image:url('${esc(capa(a))}');background-position:50% 45%"><b class="mg">${esc(a.nome[0].toUpperCase())}</b></span>`, th = a => `<span class="th">${pic(a)}</span>`;
 const achar = n => { const s = D.soma(D.dia(-6), D.dia(1)).find(a => a.nome === n); if (s) return s; const i = [...D.apps.values()].find(a => a.nome === n); return { nome: n, cat: i?.categoria || 'outros', capa: i?.capa, seg: 0 }; };
@@ -29,7 +29,7 @@ const falas = () => { const o = D.porCat(ONT), ot = Object.values(o).reduce((a, 
 $('#hbg').innerHTML = HS.map(s => `<i><u style="background-image:url(img/${s.b}.webp)"></u><s style="background:linear-gradient(100deg,${s.c})"></s></i>`).join('') + '<canvas id="emb"></canvas>';
 $('#dash').innerHTML = HS.map((s, i) => `<button data-h="${i}" aria-label="Destaque ${i + 1}"><i><b></b></i></button>`).join('');
 $('#pop').innerHTML = ic('tempo') + 'Hoje'; $('#r1').innerHTML = ic('celular'); $('#r2').innerHTML = ic('pc');
-const txt = i => { const f = falas()[i], n = f.t.split(' '); $('#ht').innerHTML = n.map(w => `<em>${[...w].map(c => `<span>${c}</span>`).join('')}</em>`).join(' '); $('#ht').setAttribute('aria-label', f.t); $('#ht').dataset.go = f.go; $('#hd').textContent = f.d; $('#rev').innerHTML = ic(f.x > 0 ? 'up' : 'down') + hm(Math.abs(f.x)) + (f.x > 0 ? ' a mais que ontem' : ' a menos que ontem'); $('#rev').dataset.go = 'semana'; };
+const txt = i => { const f = falas()[i], n = f.t.split(' '); $('#ht').innerHTML = n.map(w => `<em>${[...w].map(c => `<span>${c}</span>`).join('')}</em>`).join(' '); $('#ht').setAttribute('aria-label', f.t); $('#ht').dataset.go = f.go; $('#hd').textContent = f.d; $('#rev').innerHTML = ic(f.x > 0 ? 'up' : 'down') + hm(Math.abs(f.x)) + (f.x > 0 ? ' mais que ontem' : ' menos que ontem'); $('#rev').dataset.go = 'semana'; };
 const hero = (i, first) => { if (i == hi) return; hi = i; hp = 0; const s = HS[i]; $$('#hbg i').forEach((e, k) => e.classList.toggle('on', k == i));
   const put = () => { $('#hart').innerHTML = `<img src="img/${s.a}.webp" alt="" style="height:${s.h}rem;right:${s.r}rem">`; txt(i); if (!RM) { G.fromTo('#hart', { y: 120, x: 40, rotation: 8, opacity: 0 }, { y: 0, x: 0, rotation: 0, opacity: 1, duration: 1.1, ease: 'back.out(1.5)', delay: first ? .35 : 0 }); G.from('#ht span', { y: 34, rotation: 12, opacity: 0, stagger: .03, duration: .7, ease: 'back.out(2)', delay: first ? .4 : 0 }); } };
   first || RM ? put() : G.to('#hart', { x: -70, y: 30, rotation: -8, opacity: 0, duration: .3, ease: 'power2.in', onComplete: put }); };
@@ -54,7 +54,7 @@ const desenhar = primeiro => {
   $('#next').style.display = order.length > 2 ? '' : 'none';
   /* limite de IA */
   const lim = D.metas.ia, p = $('#dr'); $('#pct').hidden = !lim; $('#wi').setAttribute('href', 'img/lich.webp');
-  p.innerHTML = `${th({ nome: 'IA', cat: 'ia', capa: null })}<div class="nm">Uso de IA<small>${H.filter(a => a.cat == 'ia').length} assistentes hoje</small></div><div class="tm">${hm(C.ia)}<small>${lim ? 'de ' + hm(lim * 60) + ' por dia' : 'sem limite'}</small></div><button class="rd" data-lim="-15" aria-label="Diminuir o limite em 15 minutos">${ic('menos')}</button><button class="rd w" data-lim="15" aria-label="Aumentar o limite em 15 minutos">${ic('plus')}</button>`;
+  p.innerHTML = `${th({ nome: 'IA', cat: 'ia', capa: null })}<div class="nm">Uso de IA<small>${H.filter(a => a.cat == 'ia').length} IAs hoje</small></div><div class="tm">${hm(C.ia)}<small>${lim ? 'de ' + hm(lim * 60) + ' por dia' : 'sem limite'}</small></div><button class="rd" data-lim="-15" aria-label="Diminuir o limite em 15 minutos">${ic('menos')}</button><button class="rd w" data-lim="15" aria-label="Aumentar o limite em 15 minutos">${ic('plus')}</button>`;
   /* categorias */
   ST = [['Total hoje', TOT, 'outros'], ...Object.entries(C).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => [CAT[k][0], v, k])]; si = Math.min(si, ST.length - 1);
   $('#gs').innerHTML = ST.slice(1).map((s, i) => `<button data-s="${i + 1}" aria-pressed="${i + 1 == si}"><i style="--c:${CAT[s[2]][1]}"><span class="mono">${s[0][0]}</span></i>${hm(s[1]).replace('min', 'm')}<br><small>${s[0]}</small></button>`).join('');

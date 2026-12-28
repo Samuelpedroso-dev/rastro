@@ -36,6 +36,5 @@ O APK é gerado pelo GitHub Actions e fica em Releases. A chave de assinatura é
 | [SuperTuxKart](https://supertuxkart.net), LCP e QwertyChouskie | stk | CC BY SA 4.0 |
 | [Veloren](https://veloren.net) | vel, vel2 | GPL 3 |
 | [Endless Sky](https://endless-sky.github.io) | es | GPL 3, CC BY SA 4.0 |
-| [Colobot](https://colobot.info) | col | GPL 3 |
 
 As imagens foram recortadas e algumas combinadas.
