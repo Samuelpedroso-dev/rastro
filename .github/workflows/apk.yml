@@ -1,0 +1,20 @@
+name: APK do Rastro
+on:
+  push: { branches: [main], paths: ["android/**", ".github/workflows/apk.yml"] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - run: gradle -p android assembleRelease --no-daemon
+      - run: cp android/app/build/outputs/apk/release/app-release.apk rastro.apk
+      - run: gh release view app >/dev/null 2>&1 || gh release create app --title "Rastro para Android" --notes "Baixe o rastro.apk e siga os passos do painel."
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: gh release upload app rastro.apk --clobber
+        env: { GH_TOKEN: "${{ github.token }}" }

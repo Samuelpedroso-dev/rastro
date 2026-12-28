@@ -1,0 +1,1 @@
+<resources><style name="Rastro" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">#62272D</item><item name="android:statusBarColor">#62272D</item><item name="android:navigationBarColor">#62272D</item><item name="android:colorAccent">#E2504D</item></style></resources>
